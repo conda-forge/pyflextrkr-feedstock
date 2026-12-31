@@ -1,5 +1,5 @@
-{% set version = "2025.05.0" %}
-{% set python_min = "3.10" %}
+{% set version = "2026.12.0" %}
+{% set python_min = "3.12" %}
 
 package:
   name: "pyflextrkr"
@@ -7,12 +7,14 @@ package:
 
 source:
   url: https://github.com/FlexTRKR/PyFLEXTRKR/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 018d4102401a2ed0ba82467e73883be2a0a3bffa1ecccf6e5675ba284e02dd60
+  sha256: 15abeae7f501d9f439c1fb2342bd7498df384f6f2c34dc097e7f5f7ecadd8b0d
 
 build:
   noarch: python
   number: 0
   script: "{{ PYTHON }} -m pip install . -vv"
+  entry_points:
+    - rowsdump = pyflextrkr.rowsdump:main
 
 requirements:
   host:
@@ -24,11 +26,13 @@ requirements:
     - astropy-base
     - cartopy
     - colorcet
+    - colormaps
     - colormath
     - easygems
     - dask
     - ffmpeg
     - healpix
+    - healpy
     - intake ==0.7.0
     - intake-xarray ==0.7.0
     - ipython
@@ -37,6 +41,7 @@ requirements:
     - netcdf4
     - numpy
     - pandas
+    - pyarrow
     - PyYAML
     - pytz
     - scikit-image >=0.22
@@ -45,7 +50,7 @@ requirements:
     - seaborn
     - xarray >=2025.1.2
     - xesmf >=0.8
-    - zarr <3.0.0
+    - zarr >=3.0.0
 
 test:
   requires:
@@ -53,6 +58,8 @@ test:
     - pyflextrkr
   imports:
     - pyflextrkr
+  commands:
+    - rowsdump --help
 
 about:
   home: https://github.com/FlexTRKR/PyFLEXTRKR
